@@ -8,10 +8,10 @@ const schemaSql = readFileSync(
   resolve(ROOT, 'supabase/migrations/202612020001_initial_schema.sql'),
   'utf8',
 );
-const rlsSql = readFileSync(
-  resolve(ROOT, 'supabase/migrations/202612020002_rls_policies.sql'),
-  'utf8',
-);
+const rlsSql = [
+  readFileSync(resolve(ROOT, 'supabase/migrations/202612020002_rls_policies.sql'), 'utf8'),
+  readFileSync(resolve(ROOT, 'supabase/migrations/202612020004_processed_webhooks.sql'), 'utf8'),
+].join('\n');
 const retentionSql = readFileSync(
   resolve(ROOT, 'supabase/migrations/202612020003_functions_and_retention.sql'),
   'utf8',
@@ -30,6 +30,7 @@ describe('Supabase Schema, RLS & Seed Static Verification (R3, R7)', () => {
     'audit_log',
     'daily_stats',
     'quick_replies',
+    'processed_webhooks',
   ];
 
   it('enables ROW LEVEL SECURITY on every public table', () => {
