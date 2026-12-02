@@ -16,7 +16,11 @@ export default tseslint.config(
       },
       parserOptions: {
         projectService: {
-          allowDefaultProject: ['apps/dashboard/vite.config.ts', 'supabase/tests/rls.test.ts'],
+          allowDefaultProject: [
+            'apps/dashboard/vite.config.ts',
+            'apps/dashboard/tailwind.config.ts',
+            'supabase/tests/rls.test.ts',
+          ],
         },
         tsconfigRootDir: import.meta.dirname,
       },

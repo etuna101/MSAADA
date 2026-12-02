@@ -17,11 +17,7 @@ import {
   UserCheck,
   XCircle,
 } from 'lucide-react';
-import type {
-  CounselorConversationRow,
-  CounselorRow,
-  MessageRow,
-} from '@msaada/shared';
+import type { CounselorConversationRow, CounselorRow, MessageRow } from '@msaada/shared';
 import { useAuth } from '../context/AuthContext.js';
 import { filterConversationsByTab, type QueueTab } from '../lib/queue.js';
 import { supabase, WEBHOOK_API_URL } from '../lib/supabase.js';
@@ -144,10 +140,7 @@ export function InboxPage() {
     threadEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messagesQuery.data?.length, selectedId]);
 
-  const allConversations = useMemo(
-    () => conversationsQuery.data ?? [],
-    [conversationsQuery.data],
-  );
+  const allConversations = useMemo(() => conversationsQuery.data ?? [], [conversationsQuery.data]);
 
   const waitingList = useMemo(
     () => filterConversationsByTab(allConversations, 'waiting', counselor?.user_id),
@@ -379,7 +372,11 @@ export function InboxPage() {
         )}
       >
         <div className="border-b border-border p-3">
-          <div role="tablist" aria-label="Queue filters" className="grid grid-cols-3 gap-1 rounded-lg bg-surface-muted p-1">
+          <div
+            role="tablist"
+            aria-label="Queue filters"
+            className="grid grid-cols-3 gap-1 rounded-lg bg-surface-muted p-1"
+          >
             {(
               [
                 { id: 'waiting', label: 'Waiting', count: waitingList.length },
@@ -435,8 +432,8 @@ export function InboxPage() {
             currentList.map((conv) => {
               const timer = getWaitTimerInfo(
                 conv.status === 'WAITING_HUMAN'
-                  ? conv.handoff_requested_at ?? conv.created_at
-                  : conv.last_user_message_at ?? conv.created_at,
+                  ? (conv.handoff_requested_at ?? conv.created_at)
+                  : (conv.last_user_message_at ?? conv.created_at),
                 nowMs,
               );
               const unread = isUnread(conv);
@@ -542,9 +539,7 @@ export function InboxPage() {
                     <StatusBadge status={selectedConversation.status} />
                     {selectedConversation.risk_flag && <PriorityBadge />}
                   </div>
-                  <p className="mt-0.5 text-xs text-muted">
-                    {windowStatus?.label}
-                  </p>
+                  <p className="mt-0.5 text-xs text-muted">{windowStatus?.label}</p>
                 </div>
               </div>
 
@@ -856,7 +851,10 @@ export function InboxPage() {
 
               {showNoteForm && (
                 <div className="space-y-2 rounded-lg border border-waiting-fg/30 bg-waiting-bg/30 p-3">
-                  <label htmlFor="private-note-input" className="block text-xs font-medium text-ink">
+                  <label
+                    htmlFor="private-note-input"
+                    className="block text-xs font-medium text-ink"
+                  >
                     Private internal note (never sent on WhatsApp)
                   </label>
                   <Textarea
@@ -882,9 +880,7 @@ export function InboxPage() {
                 <div className="space-y-2 rounded-lg border border-priority-fg/30 bg-priority-bg/40 p-3">
                   <div className="flex items-start gap-2 text-xs text-priority-fg">
                     <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <p>
-                      Closing marks this chat complete and sends a closing note to the user.
-                    </p>
+                    <p>Closing marks this chat complete and sends a closing note to the user.</p>
                   </div>
                   <div className="flex gap-2">
                     <Button

@@ -37,7 +37,9 @@ export function filterConversationsByTab(
   const filtered = rows.filter((row) => {
     if (tab === 'waiting') return row.status === 'WAITING_HUMAN';
     if (tab === 'mine') {
-      return row.status === 'HUMAN' && (!counselorUserId || row.assigned_counselor === counselorUserId);
+      return (
+        row.status === 'HUMAN' && (!counselorUserId || row.assigned_counselor === counselorUserId)
+      );
     }
     return row.status === 'CLOSED';
   });

@@ -1,11 +1,10 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  MessageCircle,
-  ShieldCheck,
-} from 'lucide-react';
+import type {
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  TextareaHTMLAttributes,
+} from 'react';
+import { AlertTriangle, CheckCircle2, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import type { ConversationStatus } from '@msaada/shared';
 
 export function cn(...classes: Array<string | false | null | undefined>): string {
@@ -29,17 +28,11 @@ export function Button({
   };
   const variants = {
     primary: 'bg-primary text-white hover:bg-primary-hover shadow-sm',
-    secondary:
-      'bg-surface text-ink border border-border hover:bg-surface-muted shadow-sm',
+    secondary: 'bg-surface text-ink border border-border hover:bg-surface-muted shadow-sm',
     ghost: 'text-muted hover:text-ink hover:bg-surface-muted',
     danger: 'bg-priority-bg text-priority-fg border border-priority-fg/20 hover:opacity-90',
   };
-  return (
-    <button
-      className={cn(base, sizes[size], variants[variant], className)}
-      {...props}
-    />
-  );
+  return <button className={cn(base, sizes[size], variants[variant], className)} {...props} />;
 }
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
@@ -68,12 +61,7 @@ export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={cn(
-        'rounded-lg border border-border bg-surface shadow-sm',
-        className,
-      )}
-    >
+    <div className={cn('rounded-lg border border-border bg-surface shadow-sm', className)}>
       {children}
     </div>
   );
