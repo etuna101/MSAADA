@@ -15,11 +15,14 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
-    "test": "pnpm -r test",
+    "test": "pnpm -r test && pnpm test:rls",
+    "test:rls": "vitest run supabase/tests",
     "simulate": "tsx scripts/simulate.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
+    "@supabase/supabase-js": "^2.46.1",
+    "@types/node": "^22.10.0",
     "eslint": "^9.15.0",
     "eslint-config-prettier": "^9.1.0",
     "globals": "^15.12.0",
