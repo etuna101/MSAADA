@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f8faf9;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f3;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --border: #e5e7eb;
+  --waiting-fg: #b45309;
+  --waiting-bg: #fef3c7;
+  --active-fg: #0f766e;
+  --active-bg: #ccfbf1;
+  --priority-fg: #b91c1c;
+  --priority-bg: #fee2e2;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1716;
+  --surface: #162220;
+  --surface-muted: #1e2d2b;
+  --text: #f1f5f4;
+  --muted: #9ca9a6;
+  --primary: #14b8a6;
+  --primary-hover: #0d9488;
+  --border: #283a37;
+  --waiting-fg: #fbbf24;
+  --waiting-bg: #452809;
+  --active-fg: #5eead4;
+  --active-bg: #113b36;
+  --priority-fg: #fca5a5;
+  --priority-bg: #4c1111;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mandatory visible keyboard focus ring (WCAG AA) */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
