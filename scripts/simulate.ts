@@ -221,6 +221,14 @@ async function main(): Promise<void> {
 }
 
 void main().catch((err: unknown) => {
-  console.error('Simulator error:', err instanceof Error ? err.message : err);
+  const message = err instanceof Error ? err.message : String(err);
+  const cause =
+    err instanceof Error && 'cause' in err && err.cause instanceof Error ? err.cause.message : '';
+  console.error('Simulator error:', cause ? `${message} (${cause})` : message);
+  if (message.includes('fetch failed') || cause.includes('ECONNREFUSED')) {
+    console.error(
+      `Hint: Could not reach ${WEBHOOK_URL}. Start the webhook server first in another terminal using "npm run dev" (or "npm run dev:webhook").`,
+    );
+  }
   process.exit(1);
 });

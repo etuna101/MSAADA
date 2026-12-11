@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import dotenv from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
 import express, { type Router } from 'express';
 import cron from 'node-cron';
@@ -7,6 +9,16 @@ import { logger } from './lib/logger.js';
 import { SupabaseStore } from './lib/store.js';
 import { MetaWhatsAppClient } from './lib/whatsapp.js';
 import type { AuthVerifier } from './routes/send.js';
+
+// Load local .env and monorepo root .env when running via pnpm workspace scripts
+for (const candidate of [
+  resolve(process.cwd(), '.env'),
+  resolve(import.meta.dirname, '../../../.env'),
+]) {
+  if (existsSync(candidate)) {
+    dotenv.config({ path: candidate });
+  }
+}
 
 export function createHealthRouter(): Router {
   const router = express.Router();
