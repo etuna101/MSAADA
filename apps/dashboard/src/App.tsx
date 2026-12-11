@@ -6,8 +6,11 @@ import { LoadingSkeleton } from './components/ui.js';
 import { AuthProvider, useAuth } from './context/AuthContext.js';
 import { playSoftChime, showBrowserNotification } from './lib/notify.js';
 import { isSupabaseConfigured, supabase } from './lib/supabase.js';
+import { ContentManagerPage } from './pages/ContentManagerPage.js';
 import { InboxPage } from './pages/InboxPage.js';
+import { InsightsPage } from './pages/InsightsPage.js';
 import { LoginPage } from './pages/LoginPage.js';
+import { SettingsPage } from './pages/SettingsPage.js';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -105,6 +108,9 @@ function AuthenticatedWorkspace() {
     return <LoginPage />;
   }
 
+  const isCoordinator = counselor.role === 'coordinator' || counselor.role === 'admin';
+  const isAdmin = counselor.role === 'admin';
+
   return (
     <AppShell
       realtimeStatus={realtimeStatus}
@@ -113,6 +119,9 @@ function AuthenticatedWorkspace() {
     >
       <Routes>
         <Route path="/" element={<InboxPage />} />
+        {isCoordinator && <Route path="/content" element={<ContentManagerPage />} />}
+        {isCoordinator && <Route path="/insights" element={<InsightsPage />} />}
+        {isAdmin && <Route path="/settings" element={<SettingsPage />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
