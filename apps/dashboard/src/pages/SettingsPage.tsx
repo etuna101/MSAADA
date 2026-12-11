@@ -85,7 +85,7 @@ export function SettingsPage() {
     setStatusMsg(null);
     setErrorMsg(null);
 
-    const updates = [
+    const updates: Array<{ key: string; value: Record<string, unknown>; updated_by: string }> = [
       {
         key: 'national_helpline',
         value: { number: helpline.trim() },
@@ -403,6 +403,4 @@ export function SettingsPage() {
     </div>
   );
 }
-kjkkmkdffgnfnjggnregjnrrsnjkhrtjstrnjtrbtnbntnbtnbbntnbnbbbtnbnj5njn5iuob5nbjnufhb5bujnjnjngjnjbjbnbjbnjjjjbnjhubbjubhtuht
-jthruuguhguguhgurthrtnnjnjhrthjnhrtnjbrhrthjnbtjbxtnobitnbtnhbjbjhozuiotjwuoij6bnjiobgoixbijoub8ujtrtfb5jounbhuihhiuhuhuhuhhjnjhuih5
-jnjknjntjnjnnbbnjhrtujrthurbuiuhs/iooijsnjbubbjntbjuhtjskt
+
