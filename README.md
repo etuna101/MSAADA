@@ -13,7 +13,7 @@ Monorepo managed with `pnpm` workspaces (TypeScript strict mode, Node.js 20+):
 - `packages/shared` (`@msaada/shared`) — Shared TypeScript types, Zod validation schemas, bilingual (`en` / `sw`) bot message copy, R8 disclaimer & date formatters, and English/Kiswahili/Sheng risk keyword detector.
 - `apps/webhook` (`@msaada/webhook`) — Node.js + Express backend:
   - `GET /webhook` & `POST /webhook` for Meta WhatsApp Cloud API (HMAC-SHA256 signature verification, idempotent `wa_message_id`, HMAC anonymous ID, AES-256-GCM encrypted phone storage in `contact_secrets`, interactive bot state machine, typed fallbacks, risk escalation, `STOP` opt-out).
-  - `POST /api/send` protected by Supabase JWT verification + active counsellor check, decrypting phone numbers strictly server-side, enforcing the WhatsApp 24-hour reply window, and writing audit logs.
+  - `POST /api/send`, `POST /api/conversations/:id/close`, and `POST /api/admin/counselors/invite` protected by Supabase JWT verification + active counsellor/admin checks, decrypting phone numbers strictly server-side, enforcing the WhatsApp 24-hour reply window, and writing audit logs.
   - Scheduled retention purge job deleting message bodies N days after `CLOSED` status while preserving aggregate `daily_stats`.
 - `apps/dashboard` (`@msaada/dashboard`) — Calm, accessible (WCAG AA) React + Vite + Tailwind CSS counsellor & coordinator web app:
   - Supabase Auth login, 3-column Realtime Inbox (`Waiting` / `My chats` / `Closed`), Priority risk queue + 15-minute SLA timers, 24-hour window indicator, Quick Replies, Content Manager (`verified_resources` & `service_directory`), Settings (`app_config` & counsellor management), and Insights (aggregate-only analytics).
@@ -22,13 +22,13 @@ Monorepo managed with `pnpm` workspaces (TypeScript strict mode, Node.js 20+):
 
 ---
 
-## Quick Start (Local Development)
+## Quick Start (Run & Review Locally)
 
 ### 1. Prerequisites
 
 - **Node.js** >= 20
 - **pnpm** >= 9 (`npm install -g pnpm`)
-- **Supabase project** (local via Supabase CLI + Docker, or a hosted dev Supabase project)
+- A **Supabase project** (hosted free tier or local Supabase CLI)
 
 ### 2. Install Dependencies
 
@@ -43,39 +43,51 @@ cp .env.example .env
 cp .env.example apps/dashboard/.env.local
 ```
 
-Generate 32-byte keys for `PHONE_HASH_SECRET` and `PHONE_ENC_KEY`:
+Generate 32-byte hex keys for `PHONE_HASH_SECRET` and `PHONE_ENC_KEY`:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Fill in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `VITE_SUPABASE_*` variables.
+Fill in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
 
 ### 4. Apply Database Migrations & Seed Data
 
-Apply `supabase/migrations/*.sql` and `supabase/seed.sql` via Supabase CLI (`supabase db reset`) or the Supabase SQL Editor.
+In your Supabase SQL Editor (or `supabase db reset`), run in order:
 
-### 5. Run Tests
+1. `supabase/migrations/202612020001_initial_schema.sql`
+2. `supabase/migrations/202612020002_rls_policies.sql`
+3. `supabase/migrations/202612020003_functions_and_retention.sql`
+4. `supabase/migrations/202612020004_processed_webhooks.sql`
+5. `supabase/seed.sql` (development dummy data + dummy login accounts, e.g. `admin1@msaada.local` / `ChangeMeDev123!`)
+
+### 5. Start the App
+
+Run both the webhook server (`http://localhost:3001`) and the dashboard (`http://localhost:5173`) with one command:
 
 ```bash
-pnpm test
-pnpm typecheck
-pnpm lint
+npm run dev
 ```
 
-### 6. Start Services Locally
+_(Or `pnpm dev`)_
 
-In two terminals:
+### 6. Test Without a Real Phone (Simulator)
+
+In a second terminal while `npm run dev` is running:
 
 ```bash
-pnpm dev:webhook     # http://localhost:3001
-pnpm dev:dashboard   # http://localhost:5173
+npm run simulate              # Scripted student -> counsellor handoff flow
+npm run simulate -- --risk    # Also triggers an R9 Priority risk escalation
+npm run simulate -- --interactive
 ```
 
-### 7. Test Without a Phone (Simulator)
+### 7. Run All Automated Checks
 
 ```bash
-pnpm simulate
+npm test
+npm run typecheck
+npm run lint
+npm run build
 ```
 
 ---
