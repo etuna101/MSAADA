@@ -207,13 +207,19 @@ BEGIN
   IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'auth' AND table_name = 'users') THEN
     INSERT INTO auth.users (
       id, instance_id, aud, role, email, encrypted_password,
-      email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at
+      email_confirmed_at, confirmation_token, raw_app_meta_data, raw_user_meta_data, created_at, updated_at
     )
     VALUES
-      (v_counselor_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'counselor1@msaada.local', v_pw_hash, now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"Grace W. (Dummy Counsellor)"}'::jsonb, now(), now()),
-      (v_coordinator_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'coordinator1@msaada.local', v_pw_hash, now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"David M. (Dummy Coordinator)"}'::jsonb, now(), now()),
-      (v_admin_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'admin1@msaada.local', v_pw_hash, now(), '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"Amina K. (Dummy Admin)"}'::jsonb, now(), now())
+      (v_counselor_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'counselor1@msaada.local', v_pw_hash, now(), '', '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"Grace W. (Dummy Counsellor)"}'::jsonb, now(), now()),
+      (v_coordinator_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'coordinator1@msaada.local', v_pw_hash, now(), '', '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"David M. (Dummy Coordinator)"}'::jsonb, now(), now()),
+      (v_admin_id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'admin1@msaada.local', v_pw_hash, now(), '', '{"provider":"email","providers":["email"]}'::jsonb, '{"display_name":"Amina K. (Dummy Admin)"}'::jsonb, now(), now())
     ON CONFLICT (id) DO NOTHING;
+
+    -- Repair this known Auth field for existing dummy accounts created by older seed versions.
+    UPDATE auth.users
+    SET confirmation_token = ''
+    WHERE id IN (v_counselor_id, v_coordinator_id, v_admin_id)
+      AND confirmation_token IS NULL;
 
     INSERT INTO public.counselors (user_id, display_name, role, active)
     VALUES
